@@ -19,4 +19,13 @@ class SiteBlockNetworkPolicyTest {
         assertFalse(s.contains(".addRoute(\"0.0.0.0\", 0)"))
         assertFalse(s.contains(".addRoute(\"::\", 0)"))
     }
+
+    @Test fun upstreamDnsFollowsNetworkChangeAndPrivateDnsFailsOpen() {
+        val s = source()
+        assertTrue(s.contains("registerNetworkCallback"))
+        assertTrue(s.contains("NET_CAPABILITY_NOT_VPN"))
+        assertTrue(s.contains("unregisterNetworkCallback"))
+        assertTrue(s.contains("currentUpstream ?: upstream"))
+        assertTrue(s.contains("fixed Private DNS server was set"))
+    }
 }

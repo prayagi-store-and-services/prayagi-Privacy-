@@ -33,3 +33,12 @@ The source-contract unit tests are not network acceptance evidence.
 - Do not claim the owner's phone or mobile carrier is fixed without its own test.
 
 Per-app DNS ownership and destination-country visibility remain separate work.
+
+## Stage 1 addendum (network change, 5 December 2026)
+
+Added: upstream DNS refresh on underlying-network change, IPv6 DNS server fallback,
+fail-open when Private DNS becomes strict while blocking is on. Source-contract test
+only. Not compiled or run on a device or emulator when written. Emulator checks to
+record before any claim: start blocking on Wi-Fi, switch to mobile data and confirm
+lookups still resolve; IPv6-only network starts and resolves; set Private DNS to a
+hostname while on and confirm blocking turns off and internet stays usable.
