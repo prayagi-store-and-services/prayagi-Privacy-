@@ -111,6 +111,9 @@ class SiteBlockVpnService : VpnService() {
     private var worker: Thread? = null
     private val pool = Executors.newFixedThreadPool(6)
     private val dnsFailStreak = java.util.concurrent.atomic.AtomicInteger(0)
+    /** The phone's own DNS server, refreshed when the underlying network changes (Wi-Fi to mobile etc.). */
+    @Volatile private var currentUpstream: InetAddress? = null
+    private var netCallback: ConnectivityManager.NetworkCallback? = null
     @Volatile private var countryIndex: IpCountryIndex? = null
     private val obsLog by lazy { DnsObservationLog(File(filesDir, "dns_observations.log")) }
     private var ownerMap: Map<Int, Int> = emptyMap()
@@ -176,7 +179,7 @@ class SiteBlockVpnService : VpnService() {
         return try {
             val cm = getSystemService(ConnectivityManager::class.java)
             val net = cm.activeNetwork ?: return null
-            cm.getLinkProperties(net)?.dnsServers?.firstOrNull { it is Inet4Address }
+            cm.getLinkProperties(net)?.dnsServers?.let { l -> l.firstOrNull { it is Inet4Address } ?: l.firstOrNull() }
         } catch (e: Exception) { null }
     }
 
@@ -219,7 +222,33 @@ class SiteBlockVpnService : VpnService() {
         tunnelActive = true
         prefs.lastError = null
         dnsFailStreak.set(0)
+        currentUpstream = upstream
+        watchNetwork(prefs)
         worker = Thread({ loop(fd, matcher, upstream, prefs) }, "siteblock-loop").also { it.start() }
+    }
+
+    /** Keep the upstream DNS current on network change; fail open if Private DNS turns strict mid-session. */
+    private fun watchNetwork(prefs: SiteBlockPrefs) {
+        try {
+            val cm = getSystemService(ConnectivityManager::class.java)
+            val req = android.net.NetworkRequest.Builder()
+                .addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                .addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+                .build()
+            val cb = object : ConnectivityManager.NetworkCallback() {
+                override fun onLinkPropertiesChanged(network: android.net.Network, lp: android.net.LinkProperties) {
+                    val l = lp.dnsServers
+                    val d = l.firstOrNull { it is Inet4Address } ?: l.firstOrNull()
+                    if (d != null && running) { currentUpstream = d; dnsFailStreak.set(0) }
+                    val pd = try { android.provider.Settings.Global.getString(contentResolver, "private_dns_mode") } catch (e: Exception) { null }
+                    if (pd == "hostname" && running) {
+                        fail(prefs, "Blocking was turned off because a fixed Private DNS server was set. Your internet is back to normal.")
+                    }
+                }
+            }
+            cm.registerNetworkCallback(req, cb)
+            netCallback = cb
+        } catch (e: Exception) { /* without it the DNS-failure fail-open still applies */ }
     }
 
     private fun fail(prefs: SiteBlockPrefs, msg: String) {
@@ -251,7 +280,7 @@ class SiteBlockVpnService : VpnService() {
                         }
                     } else {
                         warnIfFakeBank(q.name)
-                        pool.execute { forward(q, upstream, output, prefs) }
+                        pool.execute { forward(q, currentUpstream ?: upstream, output, prefs) }
                     }
                 }
                 val now = System.currentTimeMillis()
@@ -314,6 +343,8 @@ class SiteBlockVpnService : VpnService() {
     private fun stopBlocking() {
         running = false
         tunnelActive = false
+        try { netCallback?.let { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(it) } } catch (e: Exception) { }
+        netCallback = null
         try { tun?.close() } catch (e: Exception) { }
         tun = null
         try { stopForeground(STOP_FOREGROUND_REMOVE) } catch (e: Exception) { }
