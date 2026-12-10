@@ -16,7 +16,7 @@ class BrandTest {
     }
 
     @Test fun newNameFromMidnight() {
-        assertEquals("Netra Privacy Guard", Brand.nameAt(at(2026, Calendar.OCTOBER, 11, 0, 0)))
+        assertEquals("Netra Privacy Protector", Brand.nameAt(at(2026, Calendar.OCTOBER, 11, 0, 0)))
         assertNotNull(Brand.rePinNote(at(2026, Calendar.OCTOBER, 11, 0, 1)))
     }
 }
