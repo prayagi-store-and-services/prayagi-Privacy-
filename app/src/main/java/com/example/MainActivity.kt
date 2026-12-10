@@ -321,8 +321,8 @@ fun NetraVersionHeader(ownVersion: String, clockNow: java.util.Date) {
                     horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween
                 ) {
                     androidx.compose.foundation.layout.Column(Modifier.weight(1f).padding(end = 8.dp)) {
-                        Text(text = "SensorGuard", fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1)
-                        Text(text = "v" + ownVersion + " | Netra Ecosystem", fontSize = 12.sp, maxLines = 1, color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(text = "Netra Privacy Protector", fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1)
+                        Text(text = "v" + ownVersion + " | Privacy • Security • Control", fontSize = 12.sp, maxLines = 1, color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(text = java.text.SimpleDateFormat("EEE d MMM, HH:mm", java.util.Locale.getDefault()).format(clockNow), fontSize = 12.sp, maxLines = 1, color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
                 }
