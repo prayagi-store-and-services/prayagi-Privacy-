@@ -94,6 +94,13 @@ The following files were changed on the feature branch only:
 
 The package/application ID and existing data stores are intentionally unchanged.
 
+## Additional privacy / data-flow verification
+
+- `UsagePing.pingIfDue` is invoked from `MainActivity.onCreate` on a background thread. The preference defaults to enabled. When enabled, it sends at most one daily and one monthly aggregate counter increment to the configured Firestore REST endpoint; the inspected request body contains the aggregate document path and an increment-by-one transform, not an account or install identifier. The user can disable it in Settings. This must be clearly described as optional aggregate usage counting, not described as zero network telemetry.
+- `CrashReporter.install` installs an uncaught-exception handler and saves a sanitized crash record locally when a crash occurs. The inspected implementation does not automatically upload the report. A user can preview and manually send it through the crash-report UI; the request goes to the configured FormSubmit email endpoint. The report includes app/version, device model, Android version, crash time and stack frames; exception messages are dropped. UI copy and policy must preserve the manual-send distinction and disclose the destination.
+- The crash reporter source still has the legacy internal label `APP_NAME = "SensorGuard"`; it should be updated to the approved brand in a later branding cleanup and its tests updated.
+- `MainActivity.onCreate` calls `UsagePing.pingIfDue` before the Compose UI is created and starts `SensorGuardService` by default. These behaviours need to be accounted for in onboarding, master-mode semantics and battery review.
+
 ## Next implementation gates
 
 1. Finish source-level callsite and test review for crash reporting, usage ping, updater, permissions and service lifecycle.
