@@ -29,8 +29,8 @@ android {
     applicationId = "com.aistudio.sensorguard.prvsec"
     minSdk = 24
     targetSdk = 36
-    versionCode = 62
-    versionName = "1.4.32"
+    versionCode = 63
+    versionName = "1.4.33"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
