@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Netra Privacy Guard</string>
-    <string name="app_name_netra">Netra Privacy Guard</string>
+    <string name="app_name">Netra Privacy Protector</string>
+    <string name="app_name_netra">Netra Privacy Protector</string>
     <string name="admin_receiver_label">SensorGuard Device Policy</string>
     <string name="admin_receiver_description">Enables hardware-level Camera privacy disable policy during shield lock.</string>
 </resources>

@@ -8,7 +8,7 @@ import com.example.ui.theme.RedesignGate
 /** The app name shown inside the app. Switches with the date gate (11 Oct 2026 00:00 device clock). */
 object Brand {
     const val OLD_NAME = "SensorGuard"
-    const val NEW_NAME = "Netra Privacy Guard"
+    const val NEW_NAME = "Netra Privacy Protector"
 
     fun nameAt(nowMillis: Long): String = if (RedesignGate.isOn(nowMillis)) NEW_NAME else OLD_NAME
 

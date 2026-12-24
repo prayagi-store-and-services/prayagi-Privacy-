@@ -31,19 +31,19 @@ class SensorGuardApplication : Application() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val serviceChannel = NotificationChannel(
                 CHANNEL_SERVICE_ID,
-                "SensorGuard Live Monitor",
+                "Netra Privacy Protector — Live Protection",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Foreground active monitoring and sensor privacy guard service"
+                description = "Foreground monitoring and privacy protection status"
                 setShowBadge(false)
             }
 
             val alertsChannel = NotificationChannel(
                 CHANNEL_ALERTS_ID,
-                "SensorGuard Privacy Alerts",
+                "Netra Privacy Protector — Privacy Alerts",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "High priority privacy shield alerts, state changes and call exceptions"
+                description = "Privacy alerts, protection state changes and call exceptions"
                 enableVibration(true)
             }
 

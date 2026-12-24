@@ -15,7 +15,7 @@ import java.net.URL
  * trace so an old crash is never shown or sent under a newer app's version label.
  */
 object CrashReporter {
-    private const val APP_NAME = "SensorGuard"
+    private const val APP_NAME = "Netra Privacy Protector"
     private const val FILE = "pending_crash_report.txt"
     private const val LAST_FILE = "last_crash_report.txt"
     private const val ENDPOINT = "https://formsubmit.co/ajax/prayagideepak@gmail.com"

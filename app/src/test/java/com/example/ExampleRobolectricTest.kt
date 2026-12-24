@@ -43,7 +43,7 @@ class ExampleRobolectricTest {
     @Test
     fun `read string from context`() {
         val appName = context.getString(R.string.app_name)
-        assertEquals("Netra Privacy Guard", appName)
+        assertEquals(Brand.NEW_NAME, appName)
     }
 
     @Test
