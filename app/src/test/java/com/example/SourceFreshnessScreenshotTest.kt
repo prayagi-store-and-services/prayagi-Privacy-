@@ -34,7 +34,7 @@ class SourceFreshnessScreenshotTest {
         composeTestRule.setContent { MaterialTheme(colorScheme = lightColorScheme()) { Surface(Modifier.fillMaxSize()) {
             NetraVersionHeader("1.4.11", java.util.Date(1792067400000L))
         } } }
-        composeTestRule.onNodeWithText("v1.4.11 | Privacy • Security • Control").assertIsDisplayed()
+        composeTestRule.onNodeWithText("v1.4.11 | Netra Ecosystem").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage(filePath = "build/outputs/ecosystem-version-header.png")
     }
 
